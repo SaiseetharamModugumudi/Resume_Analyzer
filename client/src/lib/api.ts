@@ -91,42 +91,6 @@ export function downloadSampleCsv(): void {
   URL.revokeObjectURL(url);
 }
 
-export async function loginUser(email: string, password: string): Promise<User> {
-  const response = await fetch(`${API_URL}/api/auth/login`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || "Login failed");
-  }
-
-  const data = await response.json();
-  return data.user as User;
-}
-
-export async function registerUser(
-  name: string,
-  email: string,
-  password: string
-): Promise<User> {
-  const response = await fetch(`${API_URL}/api/auth/register`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, email, password }),
-  });
-
-  if (!response.ok) {
-    const data = await response.json().catch(() => ({}));
-    throw new Error(data.error || "Registration failed");
-  }
-
-  const data = await response.json();
-  return data.user as User;
-}
-
 export async function checkApiHealth(): Promise<boolean> {
   try {
     const res = await fetch(`${API_URL}/api/health`);

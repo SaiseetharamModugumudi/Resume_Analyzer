@@ -9,7 +9,6 @@ import { DataTable, CrmTable, StatCard } from "@/components/DataTable";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 import { AppLoadingSkeleton } from "@/components/AppLoadingSkeleton";
 import { parseCsvFile, processImport } from "@/lib/api";
-import { useAuth } from "@/context/AuthContext";
 import { AppStep, ImportResult, ParsedCsv } from "@/types";
 import {
   CheckCircle2,
@@ -20,7 +19,9 @@ import {
 } from "lucide-react";
 
 export default function HomePage() {
-  const { user, isLoading, logout } = useAuth();
+  // Auth removed: use a demo user for UI purposes
+  const user = { id: "1", name: "Demo User", role: "Owner" };
+  const isLoading = false;
   const router = useRouter();
   const [darkMode, setDarkMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -32,10 +33,8 @@ export default function HomePage() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (!isLoading && !user) {
-      router.replace("/login");
-    }
-  }, [isLoading, user, router]);
+    // No auth: no redirect required
+  }, [router]);
 
   useEffect(() => {
     setModalOpen(true);
@@ -115,8 +114,7 @@ export default function HomePage() {
   };
 
   const handleLogout = () => {
-    logout();
-    router.replace("/login");
+    // No-op (auth removed)
   };
 
   if (isLoading || !user) {
