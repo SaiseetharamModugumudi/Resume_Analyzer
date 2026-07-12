@@ -1,0 +1,4 @@
+Customer Name,Contact Email,Mobile,Organization,Address City,State Name,Country,Agent Email,Lead Stage,Remarks,Date Added,Project Source
+Vikram Reddy,vikram.r@techcorp.com,8765432109,TechCorp Solutions,Hyderabad,Telangana,India,sales@groweasy.ai,GOOD_LEAD_FOLLOW_UP,Looking for commercial space,2026-05-20 11:00:00,meridian_tower
+Ananya Iyer,ananya.iyer@startup.io,+91 7654321098,StartupIO,Chennai,Tamil Nadu,India,agent@groweasy.ai,DID_NOT_CONNECT,Will call back tomorrow,2026-05-21 14:30:00,eden_park
+,,6543210987,Unknown,,,,,BAD_LEAD,Invalid contact - no email,2026-05-22 10:00:00,
